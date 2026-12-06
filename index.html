@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Work Timer</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Work Timer">
+<meta name="theme-color" content="#111">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="button-view" class="view">
+  <div id="btn" role="button" aria-label="Timer button">
+    <div id="btn-state">Life</div>
+    <div id="btn-time">00:00:00</div>
+    <div id="btn-since"></div>
+  </div>
+  <label class="job-pick">Activity
+    <select id="job"></select>
+  </label>
+  <p class="hint">Tap: start / break · Double tap: Life</p>
+</main>
+
+<main id="records-view" class="view" hidden>
+  <header class="bar">
+    <h1>Time sheet</h1>
+    <button id="menu-btn" aria-label="Menu">⋯</button>
+  </header>
+  <div id="status"></div>
+  <div id="days"></div>
+  <button id="add-entry" class="wide">+ Add entry</button>
+</main>
+
+<nav id="tabs">
+  <a href="#" id="tab-button" class="on">Button</a>
+  <a href="#records" id="tab-records">Records</a>
+</nav>
+
+<dialog id="dlg"><form method="dialog" id="dlg-form"></form></dialog>
+<input type="file" id="restore-file" accept=".csv,text/csv,text/plain" hidden>
+<script src="app.js"></script>
+</body>
+</html>
